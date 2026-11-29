@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b65f4929203838741ac8faf66ecbb1c6, type: 3}
+  m_Name: poisson_lvl1_herbivore2
+  m_EditorClassIdentifier: Assembly-CSharp::ObjetPoisson
+  nomAffiche: Poisson herbivore level 1
+  description: 
+  stade: 1
+  regime: 1
+  pvMax: 8
+  degats: 1
+  xpDonnee: 1
+  delaiAttaque: {x: 1, y: 2.22}
+  temperament: 0
+  distanceDetection: 6.5
+  vitesse: {x: 0.34, y: 0.65}
+  vitesseRotation: 3.55
+  distanceVoisinage: 2.82
+  echelle: {x: 0.72, y: 1.08}
+  prefabModele: {fileID: 5213614060088394335, guid: 448ececd820d92d47a3477bd75e4be9b, type: 3}
+  couleurPlaceholder: {r: 0.048508584, g: 1, b: 0, a: 1}

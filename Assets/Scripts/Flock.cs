@@ -11,6 +11,7 @@ public class Flock : MonoBehaviour
 
 	[Header("Spawn Setup")]
 	[SerializeField] private ObjetPoisson espece; // Scriptable object de l'espèce de poisson
+	[SerializeField] private GameObject prefabPlaceholder;
 	[SerializeField] private FlockUnit[] avaliableflockUnitPrefabs;
 	[SerializeField] private int flockSize;
 	[SerializeField] private Vector3 spawnBounds;
@@ -108,8 +109,20 @@ public class Flock : MonoBehaviour
 	}
 
 	/// <summary>
-	// Afficher les limites de nage dans l'éditeur
+	// Appliquer couleur sur le placeholder poisson
 	/// </summary>
+	private void AppliquerCouleur(GameObject modele, Color couleur)
+	{
+		MaterialPropertyBlock bloc = new MaterialPropertyBlock();
+		foreach (Renderer rendu in modele.GetComponentsInChildren<Renderer>())
+		{
+			rendu.GetPropertyBlock(bloc);
+			bloc.SetColor("_BaseColor", couleur);
+			bloc.SetColor("_Color", couleur);
+			rendu.SetPropertyBlock(bloc);
+		}
+	}
+
 	private void OnDrawGizmosSelected()
 	{
 		Gizmos.color = Color.cyan;
@@ -197,8 +210,13 @@ public class Flock : MonoBehaviour
 			allUnits[i] = Instantiate(prefab, spawnPosition, rotation);
 			if (espece != null)
 			{
-				if (espece.prefabModele != null)
-					Instantiate(espece.prefabModele, allUnits[i].myTransform);
+				GameObject modeleAUtiliser = espece.prefabModele != null ? espece.prefabModele : prefabPlaceholder;
+				if (modeleAUtiliser != null)
+				{
+					GameObject modele = Instantiate(modeleAUtiliser, allUnits[i].myTransform);
+					if (modeleAUtiliser == prefabPlaceholder)
+						AppliquerCouleur(modele, espece.couleurPlaceholder);
+				}
 				allUnits[i].AssignerFiche(espece);
 				allUnits[i].myTransform.localScale = Vector3.one * UnityEngine.Random.Range(espece.echelle.x, espece.echelle.y);
 			}

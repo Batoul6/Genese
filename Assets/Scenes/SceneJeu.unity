@@ -119,6 +119,41 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &74908801
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 74908802}
+  m_Layer: 0
+  m_Name: bancs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &74908802
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 74908801}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1427048180}
+  - {fileID: 1203325185}
+  - {fileID: 1015479849}
+  - {fileID: 947481601}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &299109707 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1767192433, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
@@ -462,6 +497,195 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &947481600
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 947481601}
+  - component: {fileID: 947481602}
+  m_Layer: 0
+  m_Name: banc_lvl1_herbivore2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &947481601
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947481600}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.95, y: 1.5, z: 1.69}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 74908802}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &947481602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947481600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1a5adfc40df0dd4489b10f46181aa22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Flock
+  playerTransform: {fileID: 299109710}
+  espece: {fileID: 11400000, guid: 25e8fcbfd6db0b1439eb0062f6731abf, type: 2}
+  prefabPlaceholder: {fileID: 8777878624195756632, guid: 34f34865284ddf64895f50df4ab2fefe, type: 3}
+  avaliableflockUnitPrefabs:
+  - {fileID: 1899194782859025814, guid: 69004a06a1739b9449300f2ebf84b143, type: 3}
+  flockSize: 5
+  spawnBounds: {x: 3, y: 3, z: 3}
+  _minSpeed: 0
+  _maxSpeed: 0
+  _cohesionDistance: 2.33
+  _avoidanceDistance: 1.17
+  _aligementDistance: 2.29
+  _obstacleDistance: 2.42
+  _limitesNage: {x: 10, y: 4, z: 10}
+  _cohesionWeight: 2.24
+  _avoidanceWeight: 0
+  _aligementWeight: 2.24
+  _boundsWeight: 22.4
+  _obstacleWeight: 36.8
+--- !u!1 &1015479848
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1015479849}
+  - component: {fileID: 1015479850}
+  m_Layer: 0
+  m_Name: banc_lvl1_herbivore1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1015479849
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015479848}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1, y: 1.5, z: 2.72}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 74908802}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1015479850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015479848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1a5adfc40df0dd4489b10f46181aa22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Flock
+  playerTransform: {fileID: 299109710}
+  espece: {fileID: 11400000, guid: 2773feb413e9b144abf39599ddc139d5, type: 2}
+  prefabPlaceholder: {fileID: 8777878624195756632, guid: 34f34865284ddf64895f50df4ab2fefe, type: 3}
+  avaliableflockUnitPrefabs:
+  - {fileID: 1899194782859025814, guid: 69004a06a1739b9449300f2ebf84b143, type: 3}
+  flockSize: 10
+  spawnBounds: {x: 3, y: 3, z: 3}
+  _minSpeed: 0
+  _maxSpeed: 0
+  _cohesionDistance: 2.33
+  _avoidanceDistance: 1.17
+  _aligementDistance: 2.29
+  _obstacleDistance: 2.42
+  _limitesNage: {x: 10, y: 4, z: 10}
+  _cohesionWeight: 2.24
+  _avoidanceWeight: 0
+  _aligementWeight: 2.24
+  _boundsWeight: 22.4
+  _obstacleWeight: 36.8
+--- !u!1 &1203325184
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1203325185}
+  - component: {fileID: 1203325186}
+  m_Layer: 0
+  m_Name: banc_lvl1_omnivore
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1203325185
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203325184}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.22, y: 1.5, z: -0.36}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 74908802}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1203325186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203325184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1a5adfc40df0dd4489b10f46181aa22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Flock
+  playerTransform: {fileID: 299109710}
+  espece: {fileID: 11400000, guid: 07fb711832d92d244b66797de8543461, type: 2}
+  prefabPlaceholder: {fileID: 8777878624195756632, guid: 34f34865284ddf64895f50df4ab2fefe, type: 3}
+  avaliableflockUnitPrefabs:
+  - {fileID: 1899194782859025814, guid: 69004a06a1739b9449300f2ebf84b143, type: 3}
+  flockSize: 10
+  spawnBounds: {x: 3, y: 3, z: 3}
+  _minSpeed: 0
+  _maxSpeed: 0
+  _cohesionDistance: 2.33
+  _avoidanceDistance: 1.17
+  _aligementDistance: 2.29
+  _obstacleDistance: 2.42
+  _limitesNage: {x: 10, y: 4, z: 10}
+  _cohesionWeight: 2.24
+  _avoidanceWeight: 0
+  _aligementWeight: 2.24
+  _boundsWeight: 22.4
+  _obstacleWeight: 36.8
 --- !u!1 &1427048178
 GameObject:
   m_ObjectHideFlags: 0
@@ -493,6 +717,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Flock
   playerTransform: {fileID: 299109710}
   espece: {fileID: 11400000, guid: 3d56e0c71841a664d94aecad5fb5be12, type: 2}
+  prefabPlaceholder: {fileID: 8777878624195756632, guid: 34f34865284ddf64895f50df4ab2fefe, type: 3}
   avaliableflockUnitPrefabs:
   - {fileID: 1899194782859025814, guid: 69004a06a1739b9449300f2ebf84b143, type: 3}
   flockSize: 10
@@ -517,12 +742,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1427048178}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 74908802}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2049384791
 PrefabInstance:
@@ -608,4 +833,4 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 2049384791}
   - {fileID: 624875362}
-  - {fileID: 1427048180}
+  - {fileID: 74908802}
