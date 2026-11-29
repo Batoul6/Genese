@@ -22,9 +22,9 @@ MonoBehaviour:
   delaiAttaque: {x: 1, y: 2.86}
   temperament: 1
   distanceDetection: 2.7
-  vitesse: {x: 2.95, y: 7.38}
+  vitesse: {x: 0.77, y: 2.71}
   vitesseRotation: 6.34
   distanceVoisinage: 4.93
   echelle: {x: 0.9, y: 1.1}
-  prefabModele: {fileID: 919132149155446097, guid: 2e20ad05fa8e64543801f38f94f61ec8, type: 3}
+  prefabModele: {fileID: 5213614060088394335, guid: 448ececd820d92d47a3477bd75e4be9b, type: 3}
   couleurPlaceholder: {r: 1, g: 0.5176471, b: 1, a: 1}

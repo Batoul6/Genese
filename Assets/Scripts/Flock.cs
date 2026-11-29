@@ -10,6 +10,7 @@ public class Flock : MonoBehaviour
 	[SerializeField] Transform playerTransform;
 
 	[Header("Spawn Setup")]
+	[SerializeField] private ObjetPoisson espece; // Scriptable object de l'espèce de poisson
 	[SerializeField] private FlockUnit[] avaliableflockUnitPrefabs;
 	[SerializeField] private int flockSize;
 	[SerializeField] private Vector3 spawnBounds;
@@ -41,9 +42,8 @@ public class Flock : MonoBehaviour
 	[SerializeField] private float _obstacleDistance;
 	public float obstacleDistance { get { return _obstacleDistance; } }
 
-	[Range(0, 100)]
-	[SerializeField] private float _boundsDistance;
-	public float boundsDistance { get { return _boundsDistance; } }
+	[SerializeField] private Vector3 _limitesNage = new Vector3(10f, 4f, 10f);
+	public Vector3 limitesNage { get { return _limitesNage; } }
 
 
 	[Header("Behaviour Weights")]
@@ -79,12 +79,41 @@ public class Flock : MonoBehaviour
 
 	private void SetRandomValues()
 	{
-		_boundsDistance = UnityEngine.Random.Range(5f, 30f);
 		_cohesionWeight = UnityEngine.Random.Range(1f, 10f);
 		_aligementWeight = UnityEngine.Random.Range(1f, 10f);
 		_avoidanceWeight = UnityEngine.Random.Range(1f, 10f);
 		_minSpeed = UnityEngine.Random.Range(0f, 1f);
 		_maxSpeed = UnityEngine.Random.Range(1f, 3f);
+
+		// Réglages de la fiche du scriptable object
+		if (espece != null)
+		{
+			// Plugger les valeurs
+			_minSpeed = espece.vitesse.x;
+			_maxSpeed = espece.vitesse.y;
+			_avoidanceDistance = espece.distanceVoisinage;
+			_obstacleDistance = espece.distanceDetection;
+		}
+	}
+
+	private float ReactionJoueur()
+	{
+		if (espece == null) return -1f;
+		switch (espece.temperament)
+		{
+			case Temperament.Agressif: return 1f;
+			case Temperament.Neutre: return 0f;
+			default: return -1f;
+		}
+	}
+
+	/// <summary>
+	// Afficher les limites de nage dans l'éditeur
+	/// </summary>
+	private void OnDrawGizmosSelected()
+	{
+		Gizmos.color = Color.cyan;
+		Gizmos.DrawWireCube(transform.position, limitesNage);
 	}
 
 	private void Update()
@@ -92,22 +121,16 @@ public class Flock : MonoBehaviour
 		NativeArray<Vector3> unitForwardDirections = new NativeArray<Vector3>(allUnits.Length, Allocator.TempJob);
 		NativeArray<Vector3> unitPositions = new NativeArray<Vector3>(allUnits.Length, Allocator.TempJob);
 		NativeArray<Vector3> currentVelocities = new NativeArray<Vector3>(allUnits.Length, Allocator.TempJob);
-		NativeArray<Vector3> cohesionNeighbours = new NativeArray<Vector3>(allUnits.Length, Allocator.TempJob);
-		NativeArray<Vector3> avoidanceNeighbours = new NativeArray<Vector3>(allUnits.Length, Allocator.TempJob);
-		NativeArray<Vector3> aligementNeighbours = new NativeArray<Vector3>(allUnits.Length, Allocator.TempJob);
 		NativeArray<float> allUnitsSpeeds = new NativeArray<float>(allUnits.Length, Allocator.TempJob);
-		NativeArray<float> neighbourSpeeds = new NativeArray<float>(allUnits.Length, Allocator.TempJob);
+		NativeArray<Vector3> nouvellesDirections = new NativeArray<Vector3>(allUnits.Length, Allocator.TempJob);
+		NativeArray<Vector3> nouvellesPositions = new NativeArray<Vector3>(allUnits.Length, Allocator.TempJob);
+		NativeArray<float> nouvellesVitesses = new NativeArray<float>(allUnits.Length, Allocator.TempJob);
 		for (int i = 0; i < allUnits.Length; i++)
 		{
 			unitForwardDirections[i] = allUnits[i].myTransform.forward;
 			unitPositions[i] = allUnits[i].myTransform.position;
 			currentVelocities[i] = allUnits[i].currentVelocity;
-			cohesionNeighbours[i] = Vector3.zero;
-			avoidanceNeighbours[i] = Vector3.zero;
-			aligementNeighbours[i] = Vector3.zero;
 			allUnitsSpeeds[i] = allUnits[i].speed;
-			neighbourSpeeds[i] = 0f;
-
 		}
 		MoveJob moveJob = new MoveJob
 		{
@@ -115,12 +138,15 @@ public class Flock : MonoBehaviour
 			unitPositions = unitPositions,
 			currentVelocities = currentVelocities,
 			allUnitsSpeeds = allUnitsSpeeds,
+			nouvellesDirections = nouvellesDirections,
+			nouvellesPositions = nouvellesPositions,
+			nouvellesVitesses = nouvellesVitesses,
 			flockPosition = transform.position,
+			limitesNage = limitesNage,
 			cohesionDistance = cohesionDistance,
 			aligementDistance = aligementDistance,
 			avoidanceDistance = avoidanceDistance,
 			obstacleDistance = obstacleDistance,
-			boundsDistance = boundsDistance,
 			cohesionWeight = cohesionWeight,
 			aligementWeight = aligementWeight,
 			avoidanceWeight = avoidanceWeight,
@@ -131,11 +157,9 @@ public class Flock : MonoBehaviour
 			maxSpeed = maxSpeed,
 			smoothDamp = flockUnitPrefab.smoothDamp,
 			deltaTime = Time.deltaTime,
-			cohesionNeighbours = cohesionNeighbours,
-			avoidanceNeighbours = avoidanceNeighbours,
-			aligementNeighbours = aligementNeighbours,
-			neighbourSpeeds = neighbourSpeeds,
 			playerPosition = playerTransform.position,
+			vitesseRotation = espece != null ? espece.vitesseRotation : 1f,
+			reactionJoueur = ReactionJoueur(),
 			randomDirection = UnityEngine.Random.insideUnitSphere
 		};
 
@@ -144,20 +168,18 @@ public class Flock : MonoBehaviour
 
 		for (int i = 0; i < allUnits.Length; i++)
 		{
-			allUnits[i].myTransform.forward = unitForwardDirections[i];
-			allUnits[i].myTransform.position = unitPositions[i];
+			allUnits[i].myTransform.forward = nouvellesDirections[i];
+			allUnits[i].myTransform.position = nouvellesPositions[i];
 			allUnits[i].currentVelocity = currentVelocities[i];
-			allUnits[i].speed = allUnitsSpeeds[i];
+			allUnits[i].speed = nouvellesVitesses[i];
 		}
 		unitForwardDirections.Dispose();
 		unitPositions.Dispose();
 		currentVelocities.Dispose();
 		allUnitsSpeeds.Dispose();
-		cohesionNeighbours.Dispose();
-		avoidanceNeighbours.Dispose();
-		aligementNeighbours.Dispose();
-		neighbourSpeeds.Dispose();
-
+		nouvellesDirections.Dispose();
+		nouvellesPositions.Dispose();
+		nouvellesVitesses.Dispose();
 	}
 
 	private void GenerateUnits()
@@ -173,7 +195,19 @@ public class Flock : MonoBehaviour
 			if (i == 0)
 				flockUnitPrefab = prefab;
 			allUnits[i] = Instantiate(prefab, spawnPosition, rotation);
-			allUnits[i].myTransform.localScale = Vector3.one * UnityEngine.Random.Range(0.7f, 1.3f);
+			if (espece != null)
+			{
+				if (espece.prefabModele != null)
+					Instantiate(espece.prefabModele, allUnits[i].myTransform);
+				allUnits[i].AssignerFiche(espece);
+				allUnits[i].myTransform.localScale = Vector3.one * UnityEngine.Random.Range(espece.echelle.x, espece.echelle.y);
+			}
+			else
+			{
+                // Si aucune espèce est assignée, échelle aléatoire entre 0.7 et 1.3
+                allUnits[i].myTransform.localScale = Vector3.one * UnityEngine.Random.Range(0.7f, 1.3f);
+			}
+			allUnits[i].AjusterCollider();
 			allUnits[i].AssignFlock(this);
 			allUnits[i].InitializeSpeed(UnityEngine.Random.Range(minSpeed, maxSpeed));
 		}
@@ -184,29 +218,22 @@ public class Flock : MonoBehaviour
 [BurstCompile]
 public struct MoveJob : IJobParallelFor
 {
-	public NativeArray<Vector3> unitForwardDirections;
+	[ReadOnly] public NativeArray<Vector3> unitForwardDirections;
+	[ReadOnly] public NativeArray<Vector3> unitPositions;
+	[ReadOnly] public NativeArray<float> allUnitsSpeeds;
 	public NativeArray<Vector3> currentVelocities;
 
-	[NativeDisableParallelForRestriction]
-	public NativeArray<Vector3> unitPositions;
-	[NativeDisableParallelForRestriction]
-	public NativeArray<Vector3> cohesionNeighbours;
-	[NativeDisableParallelForRestriction]
-	public NativeArray<Vector3> avoidanceNeighbours;
-	[NativeDisableParallelForRestriction]
-	public NativeArray<Vector3> aligementNeighbours;
-	[NativeDisableParallelForRestriction]
-	public NativeArray<float> allUnitsSpeeds;
-	[NativeDisableParallelForRestriction]
-	public NativeArray<float> neighbourSpeeds;
+	public NativeArray<Vector3> nouvellesDirections;
+	public NativeArray<Vector3> nouvellesPositions;
+	public NativeArray<float> nouvellesVitesses;
 
 	public Vector3 flockPosition;
+	public Vector3 limitesNage;
 	public Vector3 playerPosition;
 	public Vector3 randomDirection;
 	public float cohesionDistance;
 	public float aligementDistance;
 	public float avoidanceDistance;
-	public float boundsDistance;
 	public float obstacleDistance;
 	public float cohesionWeight;
 	public float aligementWeight;
@@ -218,143 +245,105 @@ public struct MoveJob : IJobParallelFor
 	public float maxSpeed;
 	public float smoothDamp;
 	public float deltaTime;
+	public float vitesseRotation;
+	public float reactionJoueur;
 
 	public void Execute(int index)
 	{
+		Vector3 position = unitPositions[index];
+		Vector3 direction = unitForwardDirections[index];
 
-		int cohesionIndex = 0;
-		int avoidanceIndex = 0;
-		int aligemetIndex = 0;
+		Vector3 sommeCohesion = Vector3.zero;
+		Vector3 sommeEvitement = Vector3.zero;
+		Vector3 sommeAlignement = Vector3.zero;
+		float sommeVitesses = 0f;
+		int nbCohesion = 0;
+		int nbEvitement = 0;
+		int nbAlignement = 0;
+
 		for (int i = 0; i < unitPositions.Length; i++)
 		{
-			var currentUnitPos = unitPositions[i];
-			if (unitPositions[index] != currentUnitPos)
+			if (i == index) continue;
+
+			Vector3 voisin = unitPositions[i];
+			if (!IsInFOV(direction, position, voisin, angle)) continue;
+
+			float distanceSqr = Vector3.SqrMagnitude(position - voisin);
+			if (distanceSqr <= cohesionDistance * cohesionDistance)
 			{
-				float currentNeighbourDistanceSqr = Vector3.SqrMagnitude(unitPositions[index] - unitPositions[i]);
-				if (currentNeighbourDistanceSqr <= cohesionDistance * cohesionDistance)
-				{
-					cohesionNeighbours[cohesionIndex] = currentUnitPos;
-					neighbourSpeeds[cohesionIndex] = allUnitsSpeeds[i];
-					cohesionIndex++;
-				}
-				if (currentNeighbourDistanceSqr <= avoidanceDistance * avoidanceDistance)
-				{
-					avoidanceNeighbours[avoidanceIndex] = currentUnitPos;
-					avoidanceIndex++;
-				}
-				if (currentNeighbourDistanceSqr <= aligementDistance * aligementDistance)
-				{
-					aligementNeighbours[aligemetIndex] = currentUnitPos;
-					aligemetIndex++;
-				}
+				sommeCohesion += voisin;
+				sommeVitesses += allUnitsSpeeds[i];
+				nbCohesion++;
+			}
+			if (distanceSqr <= avoidanceDistance * avoidanceDistance)
+			{
+				sommeEvitement += position - voisin;
+				nbEvitement++;
+			}
+			if (distanceSqr <= aligementDistance * aligementDistance)
+			{
+				sommeAlignement += unitForwardDirections[i];
+				nbAlignement++;
 			}
 		}
-		float speed = 0;
-		if (cohesionNeighbours.Length != 0)
-		{
 
-			for (int i = 0; i < cohesionNeighbours.Length; i++)
-			{
-				if (neighbourSpeeds[i] != 0f)
-					speed += neighbourSpeeds[i];
-			}
-
-			speed /= cohesionNeighbours.Length;
-		}
+		float speed = allUnitsSpeeds[index];
+		if (nbCohesion > 0)
+			speed = sommeVitesses / nbCohesion;
 		speed = Mathf.Clamp(speed, minSpeed, maxSpeed);
 
 		var cohesionVector = Vector3.zero;
-		if (cohesionNeighbours.Length != 0)
-		{
-			int cohesionNeighboursInFOV = 0;
-			for (int i = 0; i <= cohesionIndex; i++)
-			{
-				if (IsInFOV(unitForwardDirections[index], unitPositions[index], cohesionNeighbours[i], angle) && (cohesionNeighbours[i] != Vector3.zero))
-				{
-					cohesionNeighboursInFOV++;
-					cohesionVector += cohesionNeighbours[i];
-				}
-			}
-
-			cohesionVector /= cohesionNeighboursInFOV;
-			cohesionVector -= unitPositions[index];
-			cohesionVector = cohesionVector.normalized * cohesionWeight;
-		}
-
+		if (nbCohesion > 0)
+			cohesionVector = (sommeCohesion / nbCohesion - position).normalized * cohesionWeight;
 
 		var avoidanceVector = Vector3.zero;
-		if (avoidanceNeighbours.Length != 0)
-		{
-			int avoidanceNeighboursInFOV = 0;
-			for (int i = 0; i <= avoidanceIndex; i++)
-			{
-				if (IsInFOV(unitForwardDirections[index], unitPositions[index], avoidanceNeighbours[i], angle) && (avoidanceNeighbours[i] != Vector3.zero))
-				{
-					avoidanceNeighboursInFOV++;
-					avoidanceVector += (unitPositions[index] - avoidanceNeighbours[i]);
-				}
-			}
-
-			avoidanceVector /= avoidanceNeighboursInFOV;
-			avoidanceVector = avoidanceVector.normalized * avoidanceWeight;
-		}
+		if (nbEvitement > 0)
+			avoidanceVector = (sommeEvitement / nbEvitement).normalized * avoidanceWeight;
 
 		var aligementVector = Vector3.zero;
-		if (aligementNeighbours.Length != 0)
-		{
+		if (nbAlignement > 0)
+			aligementVector = (sommeAlignement / nbAlignement).normalized * aligementWeight;
 
-			int aligementNeighboursInFOV = 0;
-			for (int i = 0; i <= aligemetIndex; i++)
-			{
-				if (IsInFOV(unitForwardDirections[index], unitPositions[index], aligementNeighbours[i], angle) && (aligementNeighbours[i] != Vector3.zero))
-				{
-					aligementNeighboursInFOV++;
-					aligementVector += aligementNeighbours[i];
-				}
-			}
-
-			aligementVector /= aligementNeighboursInFOV;
-			aligementVector = aligementVector.normalized * aligementWeight;
-		}
-
-		var offsetToCenter = flockPosition - unitPositions[index];
-		bool isNearCenter = (offsetToCenter.magnitude >= boundsDistance * 0.9f);
-		var boundsVector = isNearCenter ? offsetToCenter.normalized : Vector3.zero;
-		boundsVector *= boundsWeight;
+		var offsetToCenter = flockPosition - position;
+		Vector3 demiTaille = limitesNage * 0.5f;
+		var boundsVector = Vector3.zero;
+		if (Mathf.Abs(offsetToCenter.x) > demiTaille.x * 0.8f) boundsVector.x = Mathf.Sign(offsetToCenter.x);
+		if (Mathf.Abs(offsetToCenter.y) > demiTaille.y * 0.8f) boundsVector.y = Mathf.Sign(offsetToCenter.y);
+		if (Mathf.Abs(offsetToCenter.z) > demiTaille.z * 0.8f) boundsVector.z = Mathf.Sign(offsetToCenter.z);
+		boundsVector = boundsVector.normalized * boundsWeight;
 
 		var obstacleVector = Vector3.zero;
-		var offsetToPlayer = playerPosition - unitPositions[index];
+		var offsetToPlayer = playerPosition - position;
 		if (Vector3.SqrMagnitude(offsetToPlayer) <= obstacleDistance * obstacleDistance)
 		{
 			offsetToPlayer = new Vector3(
 				offsetToPlayer.x + (index - unitPositions.Length / 2) / 30,
 				offsetToPlayer.y + (index - unitPositions.Length / 2) / 30,
 				offsetToPlayer.z + (index - unitPositions.Length / 2) / 30);
-			obstacleVector = -offsetToPlayer;
-			speed *= 3f;
-			
-
+			obstacleVector = offsetToPlayer * reactionJoueur;
+			if (reactionJoueur != 0f)
+				speed *= 3f;
 		}
 		obstacleVector = obstacleVector.normalized * obstacleWeight;
 
 		Vector3 currentVelocity = currentVelocities[index];
 		var moveVector = cohesionVector + avoidanceVector + aligementVector + boundsVector + obstacleVector;
 		//moveVector = Vector3.SmoothDamp(unitForwardDirections[index], moveVector, ref currentVelocity, smoothDamp, 100000, deltaTime);
-		moveVector = Vector3.RotateTowards(unitForwardDirections[index], moveVector, 1f * deltaTime, 0f);
-		moveVector = moveVector.normalized * speed;
 		if (moveVector == Vector3.zero)
-		{
-			moveVector = unitForwardDirections[index];
-		}
-		unitPositions[index] = unitPositions[index] + moveVector * deltaTime;
-		unitForwardDirections[index] = moveVector.normalized;
-		allUnitsSpeeds[index] = speed;
+			moveVector = direction;
+		moveVector = Vector3.RotateTowards(direction, moveVector, vitesseRotation * deltaTime, 0f);
+		moveVector = moveVector.normalized * speed;
+
+		Vector3 nouvellePosition = position + moveVector * deltaTime;
+		nouvellePosition.x = Mathf.Clamp(nouvellePosition.x, flockPosition.x - demiTaille.x, flockPosition.x + demiTaille.x);
+		nouvellePosition.y = Mathf.Clamp(nouvellePosition.y, flockPosition.y - demiTaille.y, flockPosition.y + demiTaille.y);
+		nouvellePosition.z = Mathf.Clamp(nouvellePosition.z, flockPosition.z - demiTaille.z, flockPosition.z + demiTaille.z);
+
+		nouvellesPositions[index] = nouvellePosition;
+		nouvellesDirections[index] = moveVector.normalized;
+		nouvellesVitesses[index] = speed;
 		currentVelocities[index] = currentVelocity;
-
 	}
-
-
-
 
 	private bool IsInFOV(Vector3 forward, Vector3 unitPosition, Vector3 targetPosition, float angle)
 	{

@@ -30,7 +30,7 @@ public class ObjetPoisson : ScriptableObject
 
     [Space(12)]
     [Header("Nage")]
-    [SliderMinMax(0f, 10f, "#8FD3FE")] public Vector2 vitesse = new Vector2(1f, 3f);
+    [SliderMinMax(0f, 2f, "#8FD3FE")] public Vector2 vitesse = new Vector2(0.2f, 0.8f);
     [Range(0.5f, 10f)] public float vitesseRotation = 4f;
     [Tooltip("Distance entre les poissons dans le flocking")]
     [Range(0.5f, 10f)] public float distanceVoisinage = 2f;
