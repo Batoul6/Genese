@@ -658,18 +658,18 @@ MonoBehaviour:
   - {fileID: 690602057}
   flockSize: 10
   spawnBounds: {x: 3, y: 3, z: 3}
-  _minSpeed: 0
-  _maxSpeed: 0
-  _cohesionDistance: 2.33
-  _avoidanceDistance: 1.17
-  _aligementDistance: 2.29
-  _obstacleDistance: 2.42
-  _boundsDistance: 23.3
-  _cohesionWeight: 2.24
-  _avoidanceWeight: 0
-  _aligementWeight: 2.24
-  _boundsWeight: 22.4
-  _obstacleWeight: 36.8
+  _minSpeed: 0.54
+  _maxSpeed: 1.48
+  _cohesionDistance: 3.77
+  _avoidanceDistance: 0.63
+  _aligementDistance: 0.13
+  _obstacleDistance: 0.85
+  _boundsDistance: 7.2
+  _cohesionWeight: 9.51
+  _avoidanceWeight: 7
+  _aligementWeight: 5.78
+  _boundsWeight: 63.7
+  _obstacleWeight: 69.1
 --- !u!4 &1427048180
 Transform:
   m_ObjectHideFlags: 0
@@ -833,5 +833,5 @@ SceneRoots:
   - {fileID: 2049384791}
   - {fileID: 624875362}
   - {fileID: 1427048180}
-  - {fileID: 1003303258}
   - {fileID: 1645636450}
+  - {fileID: 1003303258}

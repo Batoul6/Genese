@@ -73,19 +73,10 @@ public class Flock : MonoBehaviour
 
 	private void Start()
 	{
-		SetRandomValues();
 		GenerateUnits();
 	}
 
-	private void SetRandomValues()
-	{
-		_boundsDistance = UnityEngine.Random.Range(5f, 30f);
-		_cohesionWeight = UnityEngine.Random.Range(1f, 10f);
-		_aligementWeight = UnityEngine.Random.Range(1f, 10f);
-		_avoidanceWeight = UnityEngine.Random.Range(1f, 10f);
-		_minSpeed = UnityEngine.Random.Range(0f, 1f);
-		_maxSpeed = UnityEngine.Random.Range(1f, 3f);
-	}
+	
 
 	private void Update()
 	{
