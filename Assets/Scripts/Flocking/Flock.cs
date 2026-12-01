@@ -195,6 +195,18 @@ public class Flock : MonoBehaviour
 		nouvellesVitesses.Dispose();
 	}
 
+	// enlever un poisson du banc sans briser Update
+	public void RetirerPoisson(FlockUnit poisson)
+	{
+		int index = Array.IndexOf(allUnits, poisson);
+		if (index < 0) return;
+		FlockUnit[] restants = new FlockUnit[allUnits.Length - 1];
+		Array.Copy(allUnits, 0, restants, 0, index);
+		Array.Copy(allUnits, index + 1, restants, index, allUnits.Length - index - 1);
+		allUnits = restants;
+		Destroy(poisson.gameObject);
+	}
+
 	private void GenerateUnits()
 	{
 		allUnits = new FlockUnit[flockSize];
