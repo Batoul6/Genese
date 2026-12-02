@@ -73,9 +73,5 @@ public class ProgressionJoueur : MonoBehaviour
         }
     }
 
-    [ContextMenu("Test : manger le poisson test")]
-    void TestManger()
-    {
-        MangerPoisson(poissonTest);
-    }
+
 }
