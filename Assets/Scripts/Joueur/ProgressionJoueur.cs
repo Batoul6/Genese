@@ -1,24 +1,34 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using UnityEngine.Events;
+using TMPro;
 
 // Suivi dynamique de la progression du joueur
 public class ProgressionJoueur : MonoBehaviour
 {
     [SerializeField] ReglagesProgression reglages;
 
-    [Header("…tat actuel")]
+    [Header("√âtat actuel")]
     [SerializeField, Range(1, 5)] int stade = 1;
     [SerializeField] int xpTotale;
     [SerializeField] int xpForce;
     [SerializeField] int xpVitalite;
     [SerializeField] int xpVitesse;
 
-    [Header("…vÈnements")]
+    [Header("√âv√©nements")]
     public UnityEvent<int> quandXPChange;
     public UnityEvent<int> quandEvolution;
 
-    [Header("Test")]
-    [SerializeField] ObjetPoisson poissonTest;
+    /*[Header("Test")]
+    [SerializeField] ObjetPoisson poissonTest;*/
+
+    [Header("Affichage UI")]
+    [SerializeField] GameObject panneauProgression;
+    [SerializeField] TMP_Text texteXpTotale;
+    [SerializeField] TMP_Text texteXpForce;
+    [SerializeField] TMP_Text texteXpVitalite;
+    [SerializeField] TMP_Text texteXpVitesse;
+    [SerializeField] TMP_Text texteStade;
+
 
     public int Stade => stade;
     public int XPTotale => xpTotale;
@@ -37,8 +47,10 @@ public class ProgressionJoueur : MonoBehaviour
         quandXPChange.Invoke(xpTotale);
 
         VerifierEvolution();
+        // Test dans la console pour chaque calcul d'XP
+        Debug.Log($"+{gain} XP ({fiche.nomAffiche}) | Totale : {xpTotale} | Force : {xpForce} | Vitalit√© : {xpVitalite} | Vitesse : {xpVitesse} | Stade : {stade}");
     }
-    // VrÈfier si on a assez d'XP pour Èvoluer
+    // Vr√©fier si on a assez d'XP pour √©voluer
     void VerifierEvolution()
     {
         int seuil = reglages.SeuilPourStadeSuivant(stade);
