@@ -72,10 +72,4 @@ public class ProgressionJoueur : MonoBehaviour
             case Branche.Vitesse: xpVitesse += quantite; break;
         }
     }
-
-    [ContextMenu("Test : manger le poisson test")]
-    void TestManger()
-    {
-        MangerPoisson(poissonTest);
-    }
 }
