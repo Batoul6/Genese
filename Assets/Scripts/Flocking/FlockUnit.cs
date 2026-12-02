@@ -34,8 +34,8 @@ public class FlockUnit : MonoBehaviour
 	// placeholder : le poisson disparait
 	public void SeFaireManger()
 	{
-		if (assignedFlock != null) assignedFlock.RetirerPoisson(this);
-		else Destroy(gameObject);
+		//if (assignedFlock != null) assignedFlock.RetirerPoisson(this);
+		//else Destroy(gameObject);
 	}
 
 	public void InitializeSpeed(float speed)
