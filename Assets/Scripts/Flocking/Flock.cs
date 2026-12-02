@@ -74,7 +74,6 @@ public class Flock : MonoBehaviour
 
 	private void Start()
 	{
-		SetRandomValues();
 		GenerateUnits();
 	}
 
