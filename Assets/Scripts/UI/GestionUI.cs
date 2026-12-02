@@ -18,8 +18,8 @@ public class GestionUI : MonoBehaviour
 
     [Header("UI MenuPrincipal")]
     [SerializeField] GameObject panneauMenuPrincipal;
-    [SerializeField] Button boutonJouer;
-    [SerializeField] Button boutonQuitter;
+    [SerializeField] GameObject boutonJouer;
+    [SerializeField] GameObject boutonQuitter; 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
