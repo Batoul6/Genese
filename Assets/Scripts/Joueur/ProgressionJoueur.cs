@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
+using TMPro;
 
 // Suivi dynamique de la progression du joueur
 public class ProgressionJoueur : MonoBehaviour
@@ -17,8 +18,17 @@ public class ProgressionJoueur : MonoBehaviour
     public UnityEvent<int> quandXPChange;
     public UnityEvent<int> quandEvolution;
 
-    [Header("Test")]
-    [SerializeField] ObjetPoisson poissonTest;
+    /*[Header("Test")]
+    [SerializeField] ObjetPoisson poissonTest;*/
+
+    [Header("Affichage UI")]
+    [SerializeField] GameObject panneauProgression;
+    [SerializeField] TMP_Text texteXpTotale;
+    [SerializeField] TMP_Text texteXpForce;
+    [SerializeField] TMP_Text texteXpVitalite;
+    [SerializeField] TMP_Text texteXpVitesse;
+    [SerializeField] TMP_Text texteStade;
+
 
     public int Stade => stade;
     public int XPTotale => xpTotale;
