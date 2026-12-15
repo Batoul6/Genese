@@ -1,12 +1,19 @@
 using UnityEngine;
 using UnityEngine.Events;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class GestionUI : MonoBehaviour
 {
 
     [Header("Références")]
     [SerializeField] ProgressionJoueur progressionJoueur;
+
+    [Header("UI MenuPrincipal")]
+    [SerializeField] GameObject panneauMenuPrincipal;
+
+    [Header("UI Options")]
+    [SerializeField] GameObject panneauOptions;
 
     [Header("UI Progression")]
     [SerializeField] GameObject panneauProgression;
@@ -16,10 +23,10 @@ public class GestionUI : MonoBehaviour
     [SerializeField] TMP_Text texteXpVitesse;
     [SerializeField] TMP_Text texteStade;
 
-    [Header("UI MenuPrincipal")]
-    [SerializeField] GameObject panneauMenuPrincipal;
-    [SerializeField] GameObject boutonJouer;
-    [SerializeField] GameObject boutonQuitter; 
+    [Header("Scènes")]
+    [SerializeField] string nomSceneJeu = "SceneJeu";
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,4 +39,25 @@ public class GestionUI : MonoBehaviour
     {
         
     }
+
+    public void Jouer()
+    {
+        SceneManager.LoadScene(nomSceneJeu);
+    }
+
+    public void ToggleOptions()
+    {
+        if (panneauOptions == null) return;
+        panneauOptions.SetActive(!panneauOptions.activeSelf);
+    }
+
+    public void Quitter()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
 }

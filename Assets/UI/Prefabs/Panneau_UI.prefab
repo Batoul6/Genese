@@ -83,9 +83,53 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 16.435
+      objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.552
+      objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.477
+      objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9879191
+      objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.154971
+      objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -17.83
+      objectReference: {fileID: 0}
     - target: {fileID: 3368395545325499151, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
       propertyPath: m_Name
       value: Bouton_Jouer
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: playOnAwake
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: scalingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: ShapeModule.m_Scale.y
+      value: 0.24
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: ShapeModule.m_Scale.z
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 9132288577801572904, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
       propertyPath: m_LocalScale.x
@@ -189,11 +233,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1071995927684000527, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.1
+      value: 2.06
       objectReference: {fileID: 0}
     - target: {fileID: 1071995927684000527, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.1919203
+      value: -6.25
       objectReference: {fileID: 0}
     - target: {fileID: 1071995927684000527, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
       propertyPath: m_LocalRotation.w
@@ -235,6 +279,18 @@ PrefabInstance:
       propertyPath: m_margin.z
       value: 14.917143
       objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 16.487
+      objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.257
+      objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.516
+      objectReference: {fileID: 0}
     - target: {fileID: 3368395545325499151, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
       propertyPath: m_Name
       value: Bouton_Options
@@ -242,6 +298,14 @@ PrefabInstance:
     - target: {fileID: 8645763695195569381, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 60.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: ShapeModule.m_Scale.x
+      value: 2.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 9132288577801572904, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
       propertyPath: m_LocalScale.x
@@ -329,6 +393,18 @@ PrefabInstance:
       propertyPath: m_margin.z
       value: 14.917143
       objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 16.498
+      objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.329
+      objectReference: {fileID: 0}
+    - target: {fileID: 3210172332603225058, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.613
+      objectReference: {fileID: 0}
     - target: {fileID: 3368395545325499151, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
       propertyPath: m_Name
       value: Bouton_Quitter
@@ -336,6 +412,30 @@ PrefabInstance:
     - target: {fileID: 8645763695195569381, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 60.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: ShapeModule.m_Scale.x
+      value: 2.63
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: ShapeModule.m_Scale.z
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0.7717737
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: InitialModule.startColor.minColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898838800798267625, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
+      propertyPath: InitialModule.startColor.minColor.r
+      value: 0.89247334
       objectReference: {fileID: 0}
     - target: {fileID: 9132288577801572904, guid: 35ca91dadaa37ac4183f34ce5d6abbef, type: 3}
       propertyPath: m_LocalScale.x

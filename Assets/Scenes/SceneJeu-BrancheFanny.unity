@@ -419,7 +419,12 @@ MonoBehaviour:
   quandEvolution:
     m_PersistentCalls:
       m_Calls: []
-  poissonTest: {fileID: 0}
+  panneauProgression: {fileID: 0}
+  texteXpTotale: {fileID: 0}
+  texteXpForce: {fileID: 0}
+  texteXpVitalite: {fileID: 0}
+  texteXpVitesse: {fileID: 0}
+  texteStade: {fileID: 0}
 --- !u!1 &485712584 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
@@ -547,6 +552,62 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1674430901}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &645923827
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 645923829}
+  - component: {fileID: 645923828}
+  m_Layer: 0
+  m_Name: --Gestionnaires
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &645923828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645923827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 390a301e04cbf104db2bbe422fac3916, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GestionUI
+  progressionJoueur: {fileID: 0}
+  panneauMenuPrincipal: {fileID: 0}
+  boutonJouer: {fileID: 0}
+  boutonQuitter: {fileID: 0}
+  panneauOptions: {fileID: 0}
+  panneauProgression: {fileID: 0}
+  texteXpTotale: {fileID: 0}
+  texteXpForce: {fileID: 0}
+  texteXpVitalite: {fileID: 0}
+  texteXpVitesse: {fileID: 0}
+  texteStade: {fileID: 0}
+  nomSceneJeu: SceneJeu
+--- !u!4 &645923829
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645923827}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.64579, y: 0, z: 24.76832}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &832575517
 GameObject:
@@ -1416,7 +1477,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.92084
+      value: 0.41
       objectReference: {fileID: 0}
     - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1424,7 +1485,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 11.26192
+      value: 13.1
       objectReference: {fileID: 0}
     - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1472,6 +1533,7 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 645923829}
   - {fileID: 832575519}
   - {fileID: 455658032}
   - {fileID: 1674430901}
