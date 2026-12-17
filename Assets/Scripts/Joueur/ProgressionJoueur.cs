@@ -72,4 +72,6 @@ public class ProgressionJoueur : MonoBehaviour
             case Branche.Vitesse: xpVitesse += quantite; break;
         }
     }
+
+
 }
