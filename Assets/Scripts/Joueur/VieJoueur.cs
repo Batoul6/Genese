@@ -15,6 +15,8 @@ public class VieJoueur : MonoBehaviour
     float finInvincibilite;
     bool estMort;
 
+    [SerializeField] AudioClip sonDegat;
+
     public float PV => pv;
     public float PVMax => pvMax;
 
@@ -39,6 +41,8 @@ public class VieJoueur : MonoBehaviour
         pv = Mathf.Max(0f, pv - degats);
         quandVieChange.Invoke(pv / pvMax);
         Debug.Log($"-{degats} PV | {pv}/{pvMax}");
+        if (sonDegat != null) AudioSource.PlayClipAtPoint(sonDegat, Camera.main.transform.position, 0.5f);
+
 
         if (pv <= 0f)
         {

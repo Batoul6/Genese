@@ -47,4 +47,5 @@ MonoBehaviour:
   _FOVAngle: 270
   _smoothDamp: 1
   colliderTrigger: 1
+  porteeAttaque: 1.25
   speed: 0

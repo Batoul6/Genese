@@ -17,9 +17,11 @@ public class AttaqueJoueur : MonoBehaviour
     [SerializeField, Range(0.1f, 2f)] float porteeBouchee = 0.4f;
     [SerializeField, Range(0.1f, 3f)] float delaiEntreBouchees = 0.5f;
     [SerializeField] LayerMask layerPoissons;
+    [SerializeField, Range(1f, 20f)] float degatsBouchee = 5f;
 
     [Header("Feedback")]
     [SerializeField] AudioClip sonBouchee;
+    [SerializeField, Range(0f, 1f)] float volumeBouchee = 0.4f;
     [SerializeField, Range(0f, 1f)] float forceVibration = 0.2f;
     [SerializeField, Range(0.01f, 0.5f)] float dureeVibration = 0.08f;
     [SerializeField] HapticImpulsePlayer vibrationGauche;
@@ -27,6 +29,7 @@ public class AttaqueJoueur : MonoBehaviour
 
     float timerBouchee = 0f;
     bool poissonAPortee = false;
+
 
     // détecter les triggers de la manette
     void OnEnable()
@@ -72,10 +75,15 @@ public class AttaqueJoueur : MonoBehaviour
         }
         if (cible == null) return;
 
-        if (sonBouchee != null) AudioSource.PlayClipAtPoint(sonBouchee, boucheJoueur.position);
+        if (sonBouchee != null) AudioSource.PlayClipAtPoint(sonBouchee, boucheJoueur.position, volumeBouchee);
+        Vibrer(forceVibration * 2f);
+
+        // plus on evolue, plus on mord fort
+        float degats = degatsBouchee * (progression != null ? progression.Stade : 1);
+        if (!cible.PrendreDegats(degats)) return;
+
         if (progression != null) progression.MangerPoisson(cible.fiche);
         cible.SeFaireManger();
-        Vibrer(forceVibration * 2f);
     }
 
     void OnDrawGizmosSelected()

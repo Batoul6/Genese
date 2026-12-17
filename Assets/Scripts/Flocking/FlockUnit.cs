@@ -24,6 +24,8 @@ public class FlockUnit : MonoBehaviour
     private float prochaineAttaque;
 
     public float speed;
+    private float pv;
+    public float PV => pv;
 
     public Transform myTransform { get; set; }
 
@@ -61,6 +63,13 @@ public class FlockUnit : MonoBehaviour
         else Destroy(gameObject);
     }
 
+    // retourne true si le poisson n'a plus de vie
+    public bool PrendreDegats(float degats)
+    {
+        pv = Mathf.Max(0f, pv - degats);
+        return pv <= 0f;
+    }
+
     public void InitializeSpeed(float speed)
     {
         this.speed = speed;
@@ -69,15 +78,22 @@ public class FlockUnit : MonoBehaviour
     public void AssignerFiche(ObjetPoisson nouvelleFiche)
     {
         fiche = nouvelleFiche;
+        pv = fiche != null ? fiche.pvMax : 0f;
     }
 
     // Collider qui suit la forme du modèle
     public void AjusterCollider()
     {
+
+        // mettre les colliders du modele sur le layer du poisson
+        foreach (Collider col in GetComponentsInChildren<Collider>())
+            col.gameObject.layer = gameObject.layer;
+
         if (GetComponentInChildren<Collider>() == null)
         {
             Bounds limites = new Bounds();
             bool premier = true;
+
 
             foreach (MeshFilter filtre in GetComponentsInChildren<MeshFilter>())
                 if (filtre.sharedMesh != null)

@@ -44,7 +44,8 @@ public class GestionUI : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        // ecouter la vie du joueur
+        if (vieJoueur != null) vieJoueur.quandVieChange.AddListener(AfficherVie);
     }
 
     // Update is called once per frame
