@@ -80,17 +80,22 @@ float _GroundFogPixelScale;
 struct GroundFogAttributes
 {
     float4 positionOS : POSITION;
+    UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
 struct GroundFogVaryings
 {
     float4 positionCS : SV_POSITION;
     float3 positionWS : TEXCOORD0;
+    UNITY_VERTEX_OUTPUT_STEREO
 };
 
 GroundFogVaryings GroundFogVert(GroundFogAttributes input)
 {
     GroundFogVaryings output;
+    UNITY_SETUP_INSTANCE_ID(input);
+    UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
+
     output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
     output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
 
@@ -417,6 +422,8 @@ float4 GroundFogProjectedDebug(float3 positionWS)
 
 float4 GroundFogFrag(GroundFogVaryings input) : SV_Target
 {
+    UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
+
     float3 rayOriginWS = GetCameraPositionWS();
     float3 rayDirectionWS = normalize(input.positionWS - rayOriginWS);
     float3 rayOriginOS = mul(UNITY_MATRIX_I_M, float4(rayOriginWS, 1.0)).xyz;

@@ -41,6 +41,9 @@ public class GestionUI : MonoBehaviour
     [SerializeField] Image[] iconesVitesse;
     [SerializeField] int[] seuilsCompetences = { 5, 15, 30 };
     [SerializeField] Color couleurBloquee = new Color(1f, 1f, 1f, 0.25f);
+    [SerializeField] HUDHealth jaugeForce;
+    [SerializeField] HUDHealth jaugeVitalite;
+    [SerializeField] HUDHealth jaugeVitesse;
 
     [Header("UI Vie")]
     [SerializeField] VieJoueur vieJoueur;
@@ -70,6 +73,13 @@ public class GestionUI : MonoBehaviour
                 barreVie.SetHealth(vieJoueur.PVMax, vieJoueur.PVMax);
                 barreVie.SnapHealthDisplay();
             }
+        }
+
+        // jauges a zero au depart, puis mises a jour quand on gagne de l'XP
+        if (progressionJoueur != null)
+        {
+            AfficherProgression(true);
+            progressionJoueur.quandXPChange.AddListener(_ => AfficherProgression());
         }
     }
 
@@ -175,7 +185,7 @@ public class GestionUI : MonoBehaviour
         panneauPause.transform.rotation = Quaternion.LookRotation(devant);
     }
 
-    void AfficherProgression()
+    void AfficherProgression(bool instantane = false)
     {
         if (progressionJoueur == null) return;
         if (texteStade != null) texteStade.text = $"Stade {progressionJoueur.Stade}";
@@ -185,12 +195,16 @@ public class GestionUI : MonoBehaviour
             int besoin = progressionJoueur.XPPourStade;
             if (besoin > 0) jaugeXP.SetHealth(progressionJoueur.XPDansStade, besoin);
             else jaugeXP.SetHealth(1f, 1f);   // stade max
-            jaugeXP.SnapHealthDisplay();
+            if (instantane) jaugeXP.SnapHealthDisplay();
         }
 
         AfficherBranche(iconesForce, progressionJoueur.XPForce);
         AfficherBranche(iconesVitalite, progressionJoueur.XPVitalite);
         AfficherBranche(iconesVitesse, progressionJoueur.XPVitesse);
+
+        AfficherJaugeBranche(jaugeForce, progressionJoueur.XPForce, instantane);
+        AfficherJaugeBranche(jaugeVitalite, progressionJoueur.XPVitalite, instantane);
+        AfficherJaugeBranche(jaugeVitesse, progressionJoueur.XPVitesse, instantane);
     }
 
     // une competence est debloquee quand sa branche a assez d'XP
@@ -202,5 +216,16 @@ public class GestionUI : MonoBehaviour
             int seuil = seuilsCompetences[Mathf.Min(i, seuilsCompetences.Length - 1)];
             icones[i].color = xp >= seuil ? Color.white : couleurBloquee;
         }
+    }
+
+    // jauge vers la prochaine competence de la branche
+    // jauge de toute la branche, de 0 au dernier seuil
+    void AfficherJaugeBranche(HUDHealth jauge, int xp, bool instantane)
+    {
+        if (jauge == null) return;
+
+        int max = seuilsCompetences[seuilsCompetences.Length - 1];
+        jauge.SetHealth(Mathf.Min(xp, max), max);
+        if (instantane) jauge.SnapHealthDisplay();
     }
 }
