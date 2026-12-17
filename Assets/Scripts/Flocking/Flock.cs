@@ -71,14 +71,16 @@ public class Flock : MonoBehaviour
 
 	public FlockUnit[] allUnits { get; set; }
 	private FlockUnit flockUnitPrefab;
+    private VieJoueur vieJoueur;
 
-	private void Start()
-	{
+    private void Start()
+    {
+        vieJoueur = playerTransform.GetComponentInParent<VieJoueur>();
         SetRandomValues();
         GenerateUnits();
-	}
+    }
 
-	private void SetRandomValues()
+    private void SetRandomValues()
 	{
 		_cohesionWeight = UnityEngine.Random.Range(1f, 10f);
 		_aligementWeight = UnityEngine.Random.Range(1f, 10f);
@@ -195,7 +197,7 @@ public class Flock : MonoBehaviour
 		nouvellesVitesses.Dispose();
 	}
 
-	// enlever un poisson du banc sans briser Update
+	// enlever un poisson du banc
 	public void RetirerPoisson(FlockUnit poisson)
 	{
 		int index = Array.IndexOf(allUnits, poisson);
@@ -237,7 +239,8 @@ public class Flock : MonoBehaviour
                 // Si aucune espèce est assignée, échelle aléatoire entre 0.7 et 1.3
                 allUnits[i].myTransform.localScale = Vector3.one * UnityEngine.Random.Range(0.7f, 1.3f);
 			}
-			allUnits[i].AjusterCollider();
+            allUnits[i].AssignerCible(vieJoueur, playerTransform);
+            allUnits[i].AjusterCollider();
 			allUnits[i].AssignFlock(this);
 			allUnits[i].InitializeSpeed(UnityEngine.Random.Range(minSpeed, maxSpeed));
 		}
