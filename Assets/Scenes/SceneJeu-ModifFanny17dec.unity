@@ -796,6 +796,28 @@ MonoBehaviour:
   seuilDeplacement: 0.05
   seuilRotation: 5
   vitesseFondu: 4
+--- !u!114 &485712612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485712584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb1b582f239711743a9ac190bd1f5720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CroissanceJoueur
+  progression: {fileID: 455658033}
+  echelleParStade:
+  - 1
+  - 1.5
+  - 2.2
+  - 3
+  - 4
+  vitesseCroissance: 2
+  sonEvolution: {fileID: 0}
+  volumeEvolution: 0.8
 --- !u!1 &497841098 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4545993590469686910, guid: d273e1c31eca4fe449b961a2aecca11d, type: 3}
@@ -3161,7 +3183,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1211128871}
   m_LocalRotation: {x: -0, y: 0.02336477, z: -0, w: 0.9997271}
-  m_LocalPosition: {x: 0, y: 0, z: 239}
+  m_LocalPosition: {x: 0, y: 0, z: 247}
   m_LocalScale: {x: 333.3333, y: 333.33334, z: 333.3333}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3169,7 +3191,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 2.678, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 4610, y: -2935.0002}
+  m_AnchoredPosition: {x: 4441, y: -2935.0002}
   m_SizeDelta: {x: 6.4, y: 1.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1211128873
@@ -5809,6 +5831,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 485712604}
+    - targetCorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 485712612}
     - targetCorrespondingSourceObject: {fileID: 1767192433, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 299109709}

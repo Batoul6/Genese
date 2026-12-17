@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b65f4929203838741ac8faf66ecbb1c6, type: 3}
+  m_Name: poisson_lvl3_carnivore1
+  m_EditorClassIdentifier: Assembly-CSharp::ObjetPoisson
+  nomAffiche: Poisson carnivore level 3
+  description: 
+  stade: 3
+  regime: 0
+  pvMax: 24
+  degats: 5
+  xpDonnee: 10
+  delaiAttaque: {x: 1, y: 1.6}
+  temperament: 2
+  distanceDetection: 10
+  vitesse: {x: 0.2, y: 1.1}
+  vitesseRotation: 1.5
+  distanceVoisinage: 7.5
+  echelle: {x: 6, y: 22}
+  prefabModele: {fileID: 8777878624195756632, guid: 34f34865284ddf64895f50df4ab2fefe, type: 3}
+  couleurPlaceholder: {r: 0.75, g: 0.12, b: 0.18, a: 1}
