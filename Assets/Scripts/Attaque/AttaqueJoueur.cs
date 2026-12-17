@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 /// <summary>
 /// Joueur attaque poisson
 /// </summary>
@@ -16,12 +17,19 @@ public class AttaqueJoueur : MonoBehaviour
     [SerializeField, Range(0.1f, 2f)] float porteeBouchee = 0.4f;
     [SerializeField, Range(0.1f, 3f)] float delaiEntreBouchees = 0.5f;
     [SerializeField] LayerMask layerPoissons;
+    [SerializeField, Range(1f, 20f)] float degatsBouchee = 5f;
 
     [Header("Feedback")]
     [SerializeField] AudioClip sonBouchee;
+    [SerializeField, Range(0f, 1f)] float volumeBouchee = 0.4f;
     [SerializeField, Range(0f, 1f)] float forceVibration = 0.2f;
+    [SerializeField, Range(0.01f, 0.5f)] float dureeVibration = 0.08f;
+    [SerializeField] HapticImpulsePlayer vibrationGauche;
+    [SerializeField] HapticImpulsePlayer vibrationDroite;
 
     float timerBouchee = 0f;
+    bool poissonAPortee = false;
+
 
     // détecter les triggers de la manette
     void OnEnable()
@@ -67,7 +75,13 @@ public class AttaqueJoueur : MonoBehaviour
         }
         if (cible == null) return;
 
-        if (sonBouchee != null) AudioSource.PlayClipAtPoint(sonBouchee, boucheJoueur.position);
+        if (sonBouchee != null) AudioSource.PlayClipAtPoint(sonBouchee, boucheJoueur.position, volumeBouchee);
+        Vibrer(forceVibration * 2f);
+
+        // plus on evolue, plus on mord fort
+        float degats = degatsBouchee * (progression != null ? progression.Stade : 1);
+        if (!cible.PrendreDegats(degats)) return;
+
         if (progression != null) progression.MangerPoisson(cible.fiche);
         cible.SeFaireManger();
     }
@@ -80,14 +94,23 @@ public class AttaqueJoueur : MonoBehaviour
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         
     }
-
     // Update is called once per frame
     void Update()
     {
-        
+        // Quand on a un poisson à portée, activer le feedback vibration
+        bool aPortee = Physics.CheckSphere(boucheJoueur.position, porteeBouchee, layerPoissons, QueryTriggerInteraction.Collide);
+        if (aPortee && !poissonAPortee) Vibrer(forceVibration);
+        poissonAPortee = aPortee;
+    }
+
+
+    void Vibrer(float force)
+    {
+        if (vibrationGauche != null) vibrationGauche.SendHapticImpulse(force, dureeVibration);
+        if (vibrationDroite != null) vibrationDroite.SendHapticImpulse(force, dureeVibration);
     }
 }
