@@ -24,6 +24,7 @@ Shader "BK/Pure Volumetric Fog"
             #pragma target 4.5
             #pragma vertex GroundFogVert
             #pragma fragment GroundFogFrag
+            #pragma multi_compile_instancing
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             // Soft-shadow variants are deliberately not compiled: the raymarch integrates
             // many shadow samples per pixel, so one hardware-PCF tap per step is enough.
