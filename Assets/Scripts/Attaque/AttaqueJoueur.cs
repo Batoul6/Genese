@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 /// <summary>
 /// Joueur attaque poisson
 /// </summary>
@@ -20,8 +21,12 @@ public class AttaqueJoueur : MonoBehaviour
     [Header("Feedback")]
     [SerializeField] AudioClip sonBouchee;
     [SerializeField, Range(0f, 1f)] float forceVibration = 0.2f;
+    [SerializeField, Range(0.01f, 0.5f)] float dureeVibration = 0.08f;
+    [SerializeField] HapticImpulsePlayer vibrationGauche;
+    [SerializeField] HapticImpulsePlayer vibrationDroite;
 
     float timerBouchee = 0f;
+    bool poissonAPortee = false;
 
     // détecter les triggers de la manette
     void OnEnable()
@@ -70,6 +75,7 @@ public class AttaqueJoueur : MonoBehaviour
         if (sonBouchee != null) AudioSource.PlayClipAtPoint(sonBouchee, boucheJoueur.position);
         if (progression != null) progression.MangerPoisson(cible.fiche);
         cible.SeFaireManger();
+        Vibrer(forceVibration * 2f);
     }
 
     void OnDrawGizmosSelected()
@@ -80,14 +86,23 @@ public class AttaqueJoueur : MonoBehaviour
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         
     }
-
     // Update is called once per frame
     void Update()
     {
-        
+        // Quand on a un poisson à portée, activer le feedback vibration
+        bool aPortee = Physics.CheckSphere(boucheJoueur.position, porteeBouchee, layerPoissons, QueryTriggerInteraction.Collide);
+        if (aPortee && !poissonAPortee) Vibrer(forceVibration);
+        poissonAPortee = aPortee;
+    }
+
+
+    void Vibrer(float force)
+    {
+        if (vibrationGauche != null) vibrationGauche.SendHapticImpulse(force, dureeVibration);
+        if (vibrationDroite != null) vibrationDroite.SendHapticImpulse(force, dureeVibration);
     }
 }

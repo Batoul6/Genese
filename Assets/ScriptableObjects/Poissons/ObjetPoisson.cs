@@ -38,7 +38,7 @@ public class ObjetPoisson : ScriptableObject
     [Space(12)]
     [Header("Apparition")]
     [Tooltip("Variation de grosseur")]
-    [SliderMinMax(0.5f, 2f, "#C9A7FF")] public Vector2 echelle = new Vector2(0.9f, 1.1f);
+    [SliderMinMax(0.5f, 20f, "#C9A7FF")] public Vector2 echelle = new Vector2(0.9f, 1.1f);
 
     [Space(12)]
     [Header("Visuel")]

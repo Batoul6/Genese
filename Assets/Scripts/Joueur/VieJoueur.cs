@@ -16,6 +16,7 @@ public class VieJoueur : MonoBehaviour
     bool estMort;
 
     public float PV => pv;
+    public float PVMax => pvMax;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
