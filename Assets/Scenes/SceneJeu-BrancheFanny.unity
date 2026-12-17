@@ -152,6 +152,11 @@ Transform:
   - {fileID: 1136108600}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!198 &91803021 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 480798303276239478, guid: b979c98f14c46214e806035895737678, type: 3}
+  m_PrefabInstance: {fileID: 5044298437625230769}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &126151919
 GameObject:
   m_ObjectHideFlags: 0
@@ -442,6 +447,11 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!198 &231291471 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3838709261734944326, guid: b979c98f14c46214e806035895737678, type: 3}
+  m_PrefabInstance: {fileID: 5044298437625230769}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &299109707 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1767192433, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
@@ -830,6 +840,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1674430901}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &601610165 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7409202609823599686, guid: b979c98f14c46214e806035895737678, type: 3}
+  m_PrefabInstance: {fileID: 5044298437625230769}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
 --- !u!1 &645923827
 GameObject:
   m_ObjectHideFlags: 0
@@ -1048,6 +1069,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8709303695448544468, guid: 9b7f77667736ccf41b963bd8f0a91cf8, type: 3}
   m_PrefabInstance: {fileID: 741344375}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &791683880 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 8079182864990404882, guid: b979c98f14c46214e806035895737678, type: 3}
+  m_PrefabInstance: {fileID: 5044298437625230769}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
@@ -1621,6 +1647,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &1012486167 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2560319727179485970, guid: b979c98f14c46214e806035895737678, type: 3}
+  m_PrefabInstance: {fileID: 5044298437625230769}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
 --- !u!1 &1015479848
 GameObject:
   m_ObjectHideFlags: 0
@@ -1978,6 +2015,17 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1236926075 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6141556095589308534, guid: b979c98f14c46214e806035895737678, type: 3}
+  m_PrefabInstance: {fileID: 5044298437625230769}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
 --- !u!1 &1341646274
 GameObject:
   m_ObjectHideFlags: 0
@@ -3390,6 +3438,9 @@ MonoBehaviour:
   progressionJoueur: {fileID: 455658033}
   panneauMenuPrincipal: {fileID: 1962974391}
   panneauOptions: {fileID: 0}
+  panneauPause: {fileID: 0}
+  cameraJoueur: {fileID: 0}
+  distancePanneau: 2
   panneauProgression: {fileID: 0}
   texteXpTotale: {fileID: 0}
   texteXpForce: {fileID: 0}
@@ -3694,17 +3745,45 @@ PrefabInstance:
       propertyPath: m_Name
       value: Panneau_UI
       objectReference: {fileID: 0}
+    - target: {fileID: 1633069471752857428, guid: b979c98f14c46214e806035895737678, type: 3}
+      propertyPath: texte
+      value: 
+      objectReference: {fileID: 1236926075}
+    - target: {fileID: 1633069471752857428, guid: b979c98f14c46214e806035895737678, type: 3}
+      propertyPath: particulesHover
+      value: 
+      objectReference: {fileID: 91803021}
+    - target: {fileID: 2684182994906755940, guid: b979c98f14c46214e806035895737678, type: 3}
+      propertyPath: texte
+      value: 
+      objectReference: {fileID: 601610165}
+    - target: {fileID: 2684182994906755940, guid: b979c98f14c46214e806035895737678, type: 3}
+      propertyPath: particulesHover
+      value: 
+      objectReference: {fileID: 231291471}
+    - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.41
+      value: -842
       objectReference: {fileID: 0}
     - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.8
+      value: 81
       objectReference: {fileID: 0}
     - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 13
+      value: -217.3
       objectReference: {fileID: 0}
     - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3734,6 +3813,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4791801725135211396, guid: b979c98f14c46214e806035895737678, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925112947498036272, guid: b979c98f14c46214e806035895737678, type: 3}
+      propertyPath: texte
+      value: 
+      objectReference: {fileID: 1012486167}
+    - target: {fileID: 6925112947498036272, guid: b979c98f14c46214e806035895737678, type: 3}
+      propertyPath: particulesHover
+      value: 
+      objectReference: {fileID: 791683880}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Indigolay.StylizedFPSUI.Lite;
+using UnityEngine.InputSystem;
 
 public class GestionUI : MonoBehaviour
 {
@@ -17,6 +18,14 @@ public class GestionUI : MonoBehaviour
     [Header("UI Options")]
     [SerializeField] GameObject panneauOptions;
 
+    [Header("UI Pause")]
+    [SerializeField] GameObject panneauPause;
+    [SerializeField] Transform cameraJoueur;
+    [SerializeField, Range(0.5f, 4f)] float distancePanneau = 2f;
+
+    InputAction actionPause;
+    bool enPause;
+
     [Header("UI Progression")]
     [SerializeField] GameObject panneauProgression;
     [SerializeField] TMP_Text texteXpTotale;
@@ -24,6 +33,14 @@ public class GestionUI : MonoBehaviour
     [SerializeField] TMP_Text texteXpVitalite;
     [SerializeField] TMP_Text texteXpVitesse;
     [SerializeField] TMP_Text texteStade;
+
+    [Header("UI Arbre")]
+    [SerializeField] HUDHealth jaugeXP;
+    [SerializeField] Image[] iconesForce;
+    [SerializeField] Image[] iconesVitalite;
+    [SerializeField] Image[] iconesVitesse;
+    [SerializeField] int[] seuilsCompetences = { 5, 15, 30 };
+    [SerializeField] Color couleurBloquee = new Color(1f, 1f, 1f, 0.25f);
 
     [Header("UI Vie")]
     [SerializeField] VieJoueur vieJoueur;
@@ -45,7 +62,15 @@ public class GestionUI : MonoBehaviour
     void Start()
     {
         // ecouter la vie du joueur
-        if (vieJoueur != null) vieJoueur.quandVieChange.AddListener(AfficherVie);
+        if (vieJoueur != null)
+        {
+            vieJoueur.quandVieChange.AddListener(AfficherVie);
+            if (barreVie != null)
+            {
+                barreVie.SetHealth(vieJoueur.PVMax, vieJoueur.PVMax);
+                barreVie.SnapHealthDisplay();
+            }
+        }
     }
 
     // Update is called once per frame
@@ -102,4 +127,80 @@ public class GestionUI : MonoBehaviour
         ratioVie = ratio;
     }
 
+    // bouton menu de la manette gauche, P dans l'editeur
+    void OnEnable()
+    {
+        actionPause = new InputAction("Pause", binding: "<XRController>{LeftHand}/{MenuButton}");
+        actionPause.AddBinding("<Keyboard>/p");
+        actionPause.performed += _ => BasculerPause();
+        actionPause.Enable();
+    }
+
+    void OnDisable()
+    {
+        actionPause.Disable();
+        actionPause.Dispose();
+    }
+
+    public void BasculerPause()
+    {
+        if (panneauPause == null) return;
+        enPause = !enPause;
+        panneauPause.SetActive(enPause);
+        Time.timeScale = enPause ? 0f : 1f;
+
+        if (enPause)
+        {
+            PlacerPanneau();
+            AfficherProgression();
+        }
+    }
+
+    public void Recommencer()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    // le panneau apparait devant le joueur, a l'horizontale
+    void PlacerPanneau()
+    {
+        if (cameraJoueur == null) return;
+        Vector3 devant = cameraJoueur.forward;
+        devant.y = 0f;
+        if (devant.sqrMagnitude < 0.001f) devant = Vector3.forward;
+        devant.Normalize();
+
+        panneauPause.transform.position = cameraJoueur.position + devant * distancePanneau;
+        panneauPause.transform.rotation = Quaternion.LookRotation(devant);
+    }
+
+    void AfficherProgression()
+    {
+        if (progressionJoueur == null) return;
+        if (texteStade != null) texteStade.text = $"Stade {progressionJoueur.Stade}";
+
+        if (jaugeXP != null)
+        {
+            int besoin = progressionJoueur.XPPourStade;
+            if (besoin > 0) jaugeXP.SetHealth(progressionJoueur.XPDansStade, besoin);
+            else jaugeXP.SetHealth(1f, 1f);   // stade max
+            jaugeXP.SnapHealthDisplay();
+        }
+
+        AfficherBranche(iconesForce, progressionJoueur.XPForce);
+        AfficherBranche(iconesVitalite, progressionJoueur.XPVitalite);
+        AfficherBranche(iconesVitesse, progressionJoueur.XPVitesse);
+    }
+
+    // une competence est debloquee quand sa branche a assez d'XP
+    void AfficherBranche(Image[] icones, int xp)
+    {
+        for (int i = 0; i < icones.Length; i++)
+        {
+            if (icones[i] == null) continue;
+            int seuil = seuilsCompetences[Mathf.Min(i, seuilsCompetences.Length - 1)];
+            icones[i].color = xp >= seuil ? Color.white : couleurBloquee;
+        }
+    }
 }

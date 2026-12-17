@@ -32,6 +32,27 @@ public class ProgressionJoueur : MonoBehaviour
 
     public int Stade => stade;
     public int XPTotale => xpTotale;
+    public int XPForce => xpForce;
+    public int XPVitalite => xpVitalite;
+    public int XPVitesse => xpVitesse;
+
+    // xp gagnee dans le stade actuel, et xp a gagner pour le prochain
+    public int XPDansStade => xpTotale - SeuilPrecedent();
+    public int XPPourStade
+    {
+        get
+        {
+            if (reglages == null) return 0;
+            int prochain = reglages.SeuilPourStadeSuivant(stade);
+            return prochain < 0 ? 0 : prochain - SeuilPrecedent();
+        }
+    }
+
+    int SeuilPrecedent()
+    {
+        if (reglages == null || stade <= 1) return 0;
+        return Mathf.Max(0, reglages.SeuilPourStadeSuivant(stade - 1));
+    }
 
 
     // Manger = mettre a jour l'XP
