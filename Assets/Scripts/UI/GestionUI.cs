@@ -44,6 +44,8 @@ public class GestionUI : MonoBehaviour
     [SerializeField] HUDHealth jaugeForce;
     [SerializeField] HUDHealth jaugeVitalite;
     [SerializeField] HUDHealth jaugeVitesse;
+    [SerializeField] Color couleurBuff = new Color(0.2f, 1f, 0.9f);
+    public int[] SeuilsCompetences => seuilsCompetences;
 
     [Header("UI Vie")]
     [SerializeField] VieJoueur vieJoueur;
@@ -227,5 +229,19 @@ public class GestionUI : MonoBehaviour
         int max = seuilsCompetences[seuilsCompetences.Length - 1];
         jauge.SetHealth(Mathf.Min(xp, max), max);
         if (instantane) jauge.SnapHealthDisplay();
+    }
+
+    // contour sur l'icone d'une competence obtenue
+    public void MarquerCompetence(Branche branche, int niveau)
+    {
+        Image[] icones = branche == Branche.Force ? iconesForce
+                       : branche == Branche.Vitalite ? iconesVitalite
+                       : iconesVitesse;
+        if (niveau >= icones.Length || icones[niveau] == null) return;
+
+        Outline contour = icones[niveau].GetComponent<Outline>();
+        if (contour == null) contour = icones[niveau].gameObject.AddComponent<Outline>();
+        contour.effectColor = couleurBuff;
+        contour.effectDistance = new Vector2(6f, -6f);
     }
 }
