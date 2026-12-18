@@ -12,11 +12,14 @@ public class BoutonUI : MonoBehaviour
     Color couleurNormale;
     [SerializeField] Color couleurHover = Color.cyan;
     [SerializeField] ParticleSystem particulesHover;
+    [SerializeField] AudioClip btnHover;
+    AudioSource audioSource;
 
     [Header("Action")]
     public UnityEvent quandClique;
 
     XRSimpleInteractable interactable;
+    void Start() => audioSource = GetComponent<AudioSource>();
 
     void Awake()
     {
@@ -42,6 +45,7 @@ public class BoutonUI : MonoBehaviour
     void Survoler(HoverEnterEventArgs args)
     {
         Debug.Log($"{name} survolé par {args.interactorObject.transform.name}");
+        audioSource.PlayOneShot(btnHover);
         AfficherHover(true);
     }
 

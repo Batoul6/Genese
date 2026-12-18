@@ -168,7 +168,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &126151920
 Transform:
   m_ObjectHideFlags: 0
@@ -830,6 +830,151 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1674430901}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &639870092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 639870093}
+  - component: {fileID: 639870095}
+  - component: {fileID: 639870094}
+  m_Layer: 0
+  m_Name: musicPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &639870093
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639870092}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 536.32324, y: 209.59866, z: 424.12253}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1674430901}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &639870094
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639870092}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &639870095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639870092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42bcbc96c0f4afa4d8462c34f11e3bb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::musicPlayer
+  music:
+  - {fileID: 8300000, guid: ee6b2ca1d18ac934d91e2a6d725d3343, type: 3}
+  - {fileID: 8300000, guid: 933fffe787a5b814ca8dcfecd2b4f78c, type: 3}
 --- !u!1 &645923827
 GameObject:
   m_ObjectHideFlags: 0
@@ -2410,6 +2555,7 @@ Transform:
   - {fileID: 553260835}
   - {fileID: 1882701654}
   - {fileID: 1928012041}
+  - {fileID: 639870093}
   - {fileID: 126151920}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3405,6 +3551,10 @@ MonoBehaviour:
   iconesVitesse: []
   seuilsCompetences: 050000000f0000001e000000
   couleurBloquee: {r: 1, g: 1, b: 1, a: 0.25}
+  jaugeForce: {fileID: 0}
+  jaugeVitalite: {fileID: 0}
+  jaugeVitesse: {fileID: 0}
+  couleurBuff: {r: 0.2, g: 1, b: 0.9, a: 1}
   vieJoueur: {fileID: 485712597}
   barreVie: {fileID: 1934540599}
   groupeVie: {fileID: 1934540598}
@@ -3747,6 +3897,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 929338963052557302, guid: e7a0dc39b939618408554f70f857c890, type: 3}
+      propertyPath: btnHover
+      value: 
+      objectReference: {fileID: 8300000, guid: e5456328d6d8a494cb987fefb75f5c17, type: 3}
     - target: {fileID: 1719593405869789741, guid: e7a0dc39b939618408554f70f857c890, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3919,6 +4073,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4543106053746714566, guid: e7a0dc39b939618408554f70f857c890, type: 3}
+      propertyPath: btnHover
+      value: 
+      objectReference: {fileID: 8300000, guid: e5456328d6d8a494cb987fefb75f5c17, type: 3}
     - target: {fileID: 5051206126174765849, guid: e7a0dc39b939618408554f70f857c890, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3979,6 +4137,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5314106145851763874, guid: e7a0dc39b939618408554f70f857c890, type: 3}
+      propertyPath: btnHover
+      value: 
+      objectReference: {fileID: 8300000, guid: e5456328d6d8a494cb987fefb75f5c17, type: 3}
     - target: {fileID: 6277372273423166696, guid: e7a0dc39b939618408554f70f857c890, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

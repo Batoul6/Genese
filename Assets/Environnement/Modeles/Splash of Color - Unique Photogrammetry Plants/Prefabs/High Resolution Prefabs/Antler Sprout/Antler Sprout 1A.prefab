@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8379794198365956717}
   - component: {fileID: 6030307965576912551}
   - component: {fileID: 5703500667309152299}
+  - component: {fileID: 6432633449904067650}
   m_Layer: 0
   m_Name: Antler Sprout 1A
   m_TagString: Untagged
@@ -114,3 +115,19 @@ CapsuleCollider:
   m_Height: 1.2688187
   m_Direction: 1
   m_Center: {x: -0.011218011, y: 0.50497514, z: -0.04346274}
+--- !u!111 &6432633449904067650
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5237415153284431730}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 0}
+  m_Animations: []
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
