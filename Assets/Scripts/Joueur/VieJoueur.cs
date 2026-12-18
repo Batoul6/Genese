@@ -64,4 +64,11 @@ public class VieJoueur : MonoBehaviour
     {
         PrendreDegats(3f);
     }
+
+    public void AugmenterPVMax(float bonus)
+    {
+        pvMax += bonus;
+        pv += bonus;
+        quandVieChange.Invoke(pv / pvMax);
+    }
 }

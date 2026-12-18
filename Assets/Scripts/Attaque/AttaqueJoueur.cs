@@ -30,6 +30,9 @@ public class AttaqueJoueur : MonoBehaviour
     float timerBouchee = 0f;
     bool poissonAPortee = false;
 
+    public float MultiplicateurDegats { get; set; } = 1f;
+    float Portee => porteeBouchee * boucheJoueur.lossyScale.x;
+
 
     // détecter les triggers de la manette
     void OnEnable()
@@ -59,7 +62,7 @@ public class AttaqueJoueur : MonoBehaviour
         Debug.Log("Croc");
 
         // trouver le poisson le plus proche de la bouche
-        Collider[] touches = Physics.OverlapSphere(boucheJoueur.position, porteeBouchee, layerPoissons, QueryTriggerInteraction.Collide);
+        Collider[] touches = Physics.OverlapSphere(boucheJoueur.position, Portee, layerPoissons, QueryTriggerInteraction.Collide);
         FlockUnit cible = null;
         float plusProche = float.MaxValue;
         foreach (Collider touche in touches)
@@ -79,7 +82,7 @@ public class AttaqueJoueur : MonoBehaviour
         Vibrer(forceVibration * 2f);
 
         // plus on evolue, plus on mord fort
-        float degats = degatsBouchee * (progression != null ? progression.Stade : 1);
+        float degats = degatsBouchee * MultiplicateurDegats * (progression != null ? progression.Stade : 1);
         if (!cible.PrendreDegats(degats)) return;
 
         if (progression != null) progression.MangerPoisson(cible.fiche);
@@ -96,13 +99,13 @@ public class AttaqueJoueur : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        
+
     }
     // Update is called once per frame
     void Update()
     {
         // Quand on a un poisson à portée, activer le feedback vibration
-        bool aPortee = Physics.CheckSphere(boucheJoueur.position, porteeBouchee, layerPoissons, QueryTriggerInteraction.Collide);
+        bool aPortee = Physics.CheckSphere(boucheJoueur.position, Portee, layerPoissons, QueryTriggerInteraction.Collide);
         if (aPortee && !poissonAPortee) Vibrer(forceVibration);
         poissonAPortee = aPortee;
     }
