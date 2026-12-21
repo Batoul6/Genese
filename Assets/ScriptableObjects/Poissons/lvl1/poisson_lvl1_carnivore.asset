@@ -26,5 +26,5 @@ MonoBehaviour:
   vitesseRotation: 1.1
   distanceVoisinage: 6.78
   echelle: {x: 0.64, y: 7.83}
-  prefabModele: {fileID: 6590383409909060135, guid: 976d055d04843e14fb6ec219044eeec9, type: 3}
+  prefabModele: {fileID: 919132149155446097, guid: 952989afadb47f246a67f15167adcfe4, type: 3}
   couleurPlaceholder: {r: 1, g: 0.92926645, b: 0, a: 1}

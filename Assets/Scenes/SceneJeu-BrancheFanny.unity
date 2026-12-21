@@ -730,6 +730,71 @@ MonoBehaviour:
   seuilDeplacement: 0.05
   seuilRotation: 5
   vitesseFondu: 4
+--- !u!1001 &552055687
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -884.48987
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 113.00628
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -16.08464
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4384245906093133923, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4fc721d415c81964eb177cd67cc60149, type: 2}
+    - target: {fileID: 919132149155446097, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: m_Name
+      value: 13-poisson-export-anim
+      objectReference: {fileID: 0}
+    - target: {fileID: 4502087436029375764, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 7867860091168391239, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4c6bd7b268a692b47b3c37053c26ed87, type: 3}
 --- !u!1 &553260833
 GameObject:
   m_ObjectHideFlags: 0
@@ -1864,7 +1929,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Flock
   playerTransform: {fileID: 299109710}
   espece: {fileID: 11400000, guid: 07fb711832d92d244b66797de8543461, type: 2}
-  prefabPlaceholder: {fileID: 8777878624195756632, guid: 34f34865284ddf64895f50df4ab2fefe, type: 3}
+  prefabPlaceholder: {fileID: 6193770970573621944, guid: bdcc31b6ce57ee142b31eecb5899e500, type: 3}
   avaliableflockUnitPrefabs:
   - {fileID: 1899194782859025814, guid: 69004a06a1739b9449300f2ebf84b143, type: 3}
   flockSize: 14
@@ -2237,7 +2302,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Flock
   playerTransform: {fileID: 299109710}
   espece: {fileID: 11400000, guid: 3d56e0c71841a664d94aecad5fb5be12, type: 2}
-  prefabPlaceholder: {fileID: 8777878624195756632, guid: 34f34865284ddf64895f50df4ab2fefe, type: 3}
+  prefabPlaceholder: {fileID: 1357559151054369238, guid: 7de2b897abbc3994b942e7807df21468, type: 3}
   avaliableflockUnitPrefabs:
   - {fileID: 1899194782859025814, guid: 69004a06a1739b9449300f2ebf84b143, type: 3}
   flockSize: 25
@@ -3405,6 +3470,10 @@ MonoBehaviour:
   iconesVitesse: []
   seuilsCompetences: 050000000f0000001e000000
   couleurBloquee: {r: 1, g: 1, b: 1, a: 0.25}
+  jaugeForce: {fileID: 0}
+  jaugeVitalite: {fileID: 0}
+  jaugeVitesse: {fileID: 0}
+  couleurBuff: {r: 0.2, g: 1, b: 0.9, a: 1}
   vieJoueur: {fileID: 485712597}
   barreVie: {fileID: 1934540599}
   groupeVie: {fileID: 1934540598}
@@ -4149,3 +4218,4 @@ SceneRoots:
   - {fileID: 2049384791}
   - {fileID: 1514186318093802721}
   - {fileID: 858546954}
+  - {fileID: 552055687}
