@@ -17,8 +17,8 @@ MonoBehaviour:
   stade: 2
   regime: 1
   pvMax: 12
-  degats: 2
-  xpDonnee: 5
+  degats: 4
+  xpDonnee: 12
   delaiAttaque: {x: 1, y: 3.11}
   temperament: 0
   distanceDetection: 8.3

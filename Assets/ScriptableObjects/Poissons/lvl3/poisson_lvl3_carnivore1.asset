@@ -17,14 +17,14 @@ MonoBehaviour:
   stade: 3
   regime: 0
   pvMax: 24
-  degats: 5
-  xpDonnee: 10
+  degats: 8
+  xpDonnee: 20
   delaiAttaque: {x: 1, y: 1.6}
   temperament: 2
   distanceDetection: 10
   vitesse: {x: 0.2, y: 1.1}
   vitesseRotation: 1.5
   distanceVoisinage: 7.5
-  echelle: {x: 6, y: 22}
-  prefabModele: {fileID: 8777878624195756632, guid: 34f34865284ddf64895f50df4ab2fefe, type: 3}
+  echelle: {x: 14.08, y: 20}
+  prefabModele: {fileID: 5213614060088394335, guid: 448ececd820d92d47a3477bd75e4be9b, type: 3}
   couleurPlaceholder: {r: 0.75, g: 0.12, b: 0.18, a: 1}
