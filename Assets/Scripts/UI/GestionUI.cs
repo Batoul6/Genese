@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Indigolay.StylizedFPSUI.Lite;
 using UnityEngine.InputSystem;
+using UnityEngine.Video;
+using System.Collections;
 
 public class GestionUI : MonoBehaviour
 {
@@ -61,6 +63,11 @@ public class GestionUI : MonoBehaviour
     [Header("Scènes")]
     [SerializeField] string nomSceneJeu = "SceneJeu";
 
+    [Header("Cinématique introduction")]
+    [SerializeField] VideoPlayer videoIntroduction;
+    [SerializeField] GameObject fenetreVideo;
+    [SerializeField] VideoClip clipIntroduction;
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -107,7 +114,36 @@ public class GestionUI : MonoBehaviour
     }
 
     public void Jouer()
+{
+    if (videoIntroduction == null || clipIntroduction == null)
     {
+        SceneManager.LoadScene(nomSceneJeu);
+        return;
+    }
+
+    panneauMenuPrincipal.SetActive(false);
+    fenetreVideo.SetActive(true);
+
+    videoIntroduction.clip = clipIntroduction;
+    videoIntroduction.isLooping = false;
+    videoIntroduction.loopPointReached += FinIntroduction;
+
+    StartCoroutine(PreparerIntroduction());
+    }
+
+    IEnumerator PreparerIntroduction()
+    {
+        videoIntroduction.Prepare();
+
+        while (!videoIntroduction.isPrepared)
+            yield return null;
+
+        videoIntroduction.Play();
+    }
+
+    void FinIntroduction(VideoPlayer player)
+    {
+        videoIntroduction.loopPointReached -= FinIntroduction;
         SceneManager.LoadScene(nomSceneJeu);
     }
 

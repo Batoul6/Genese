@@ -3526,6 +3526,9 @@ MonoBehaviour:
   vignette: {fileID: 983443172}
   dureeAffichageVie: 3
   nomSceneJeu: SceneJeu
+  videoIntroduction: {fileID: 0}
+  fenetreVideo: {fileID: 0}
+  clipIntroduction: {fileID: 32900000, guid: e6acbe4ddff495f46b17386d0f5d7a59, type: 3}
 --- !u!4 &1975535056
 Transform:
   m_ObjectHideFlags: 0
